@@ -1,0 +1,559 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { 
+  FileText, 
+  Building2, 
+  CreditCard, 
+  Receipt, 
+  Calculator, 
+  Gavel, 
+  LineChart,
+  ArrowRight,
+  TrendingUp,
+  ShoppingCart
+} from 'lucide-react';
+import { Bar, Line, Doughnut } from 'react-chartjs-2';
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  BarElement,
+  ArcElement,
+  Title,
+  Tooltip,
+  Legend,
+} from 'chart.js';
+import { APIURL } from '@/constants/api';
+import { useRouter } from "next/navigation";
+// Register ChartJS components
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  BarElement,
+  ArcElement,
+  Title,
+  Tooltip,
+  Legend
+);
+
+interface Module {
+  id: string;
+  name: string;
+  icon: React.ElementType;
+  color: string;
+  path: string;
+  count: number;
+  apiUrl: string;
+}
+
+interface ChartData {
+  labels: string[];
+  datasets: {
+    label: string;
+    data: number[];
+    borderColor?: string;
+    backgroundColor?: string | string[];
+  }[];
+}
+
+const modules: Module[] = [
+  {
+    id: 'sales',
+    name: 'Sales Management',
+    icon: TrendingUp,
+    color: 'bg-gradient-to-br from-emerald-500 to-green-600',
+    path: '/data-manager/sales',
+    count: 0,
+    apiUrl: APIURL +'/api/sales'
+  },
+  {
+    id: 'purchase',
+    name: 'Purchase Management',
+    icon: ShoppingCart,
+    color: 'bg-gradient-to-br from-orange-500 to-red-500',
+    path: '/data-manager/purchase',
+    count: 0,
+    apiUrl: APIURL +'/api/purchases'
+  },
+  {
+    id: 'logistics',
+    name: 'Logistics Documents',
+    icon: FileText,
+    color: 'bg-gradient-to-br from-blue-500 to-indigo-600',
+    path: '/data-manager/logistics',
+    count: 0,
+    apiUrl: APIURL +'/api/logisticsdocuments'
+  },
+  {
+    id: 'registration',
+    name: 'Company Registration',
+    icon: Building2,
+    color: 'bg-gradient-to-br from-purple-500 to-pink-600',
+    path: '/data-manager/registration',
+    count: 0,
+    apiUrl: APIURL +'/api/companyregistrations'
+  },
+  {
+    id: 'bank',
+    name: 'Bank Documents',
+    icon: CreditCard,
+    color: 'bg-gradient-to-br from-yellow-500 to-orange-500',
+    path: '/data-manager/bank',
+    count: 0,
+    apiUrl: APIURL +'/api/bankdocuments'
+  },
+  {
+    id: 'billing',
+    name: 'Billing Management',
+    icon: Receipt,
+    color: 'bg-gradient-to-br from-red-500 to-pink-600',
+    path: '/data-manager/billing',
+    count: 0,
+    apiUrl: APIURL +'/api/billings'
+  },
+  {
+    id: 'ca',
+    name: 'CA Documents',
+    icon: Calculator,
+    color: 'bg-gradient-to-br from-indigo-500 to-purple-600',
+    path: '/data-manager/ca',
+    count: 0,
+    apiUrl: APIURL +'/api/cadocuments'
+  },
+  {
+    id: 'tender',
+    name: 'Tender Management',
+    icon: Gavel,
+    color: 'bg-gradient-to-br from-amber-500 to-orange-600',
+    path: '/data-manager/tender',
+    count: 0,
+    apiUrl: APIURL +'/api/tenders'
+  },
+  {
+    id: 'finance',
+    name: 'Finance Reports',
+    icon: LineChart,
+    color: 'bg-gradient-to-br from-teal-500 to-cyan-600',
+    path: '/data-manager/finance',
+    count: 0,
+    apiUrl: APIURL +'/api/financereports'
+  }
+];
+
+// Define a type for the expected data shape
+type MonthlyDataItem = { [key: string]: string | number | undefined };
+
+export default function DataManagerDashboard() {
+  const [moduleCounts, setModuleCounts] = useState<{ [key: string]: number }>({});
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
+  const [authChecked, setAuthChecked] = useState(false);
+
+  const [salesData, setSalesData] = useState<ChartData>({
+    labels: [],
+    datasets: [{
+      label: 'Sales',
+      data: [],
+      borderColor: '#36a2eb',
+      backgroundColor: 'rgba(54, 162, 235, 0.3)',
+    }]
+  });
+  const [purchaseData, setPurchaseData] = useState<ChartData>({
+    labels: [],
+    datasets: [{
+      label: 'Purchases',
+      data: [],
+      borderColor: '#ff6384',
+      backgroundColor: 'rgba(255, 99, 132, 0.3)',
+    }]
+  });
+  const [paymentStatusData, setPaymentStatusData] = useState<ChartData>({
+    labels: ['Paid', 'Pending', 'Overdue', 'Partially Paid'],
+    datasets: [{
+      label: 'Payment Status',
+      data: [0, 0, 0, 0],
+      backgroundColor: [
+        '#36a2eb',
+        '#ffce56',
+        '#ff6384',
+        '#4bc0c0',
+      ],
+    }]
+  });
+
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    const roles = JSON.parse(localStorage.getItem('roles') || '[]');
+
+    if (!token || !roles.includes('DATAMANAGER')) {
+      router.replace('/login');
+    } else {
+      setAuthChecked(true);
+    }
+  }, [router]);
+
+
+  useEffect(() => {
+    if (!authChecked) return;
+    const fetchData = async () => {
+      setLoading(true);
+      setError(null);
+      const counts: { [key: string]: number } = {};
+
+      try {
+        // Fetch module counts
+        await Promise.all(
+          modules.map(async (module) => {
+            try {
+              const response = await fetch(module.apiUrl);
+              if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+              }
+              const data = await response.json();
+              counts[module.id] = Array.isArray(data) ? data.length : 0;
+            } catch (e) {
+              console.error(`Error fetching count for ${module.name}:`, e);
+              counts[module.id] = 0;
+            }
+          })
+        );
+
+        // Fetch sales data for charts
+        const salesResponse = await fetch(APIURL + `/api/sales`);
+        if (salesResponse.ok) {
+          const sales = await salesResponse.json();
+          const monthlySales = processMonthlyData(sales, 'date', 'amount');
+          setSalesData({
+            labels: monthlySales.labels,
+            datasets: [{
+              label: 'Sales',
+              data: monthlySales.data,
+              borderColor: '#36a2eb',
+              backgroundColor: 'rgba(54, 162, 235, 0.3)',
+            }]
+          });
+        }
+
+        // Fetch purchase data for charts
+        const purchasesResponse = await fetch(APIURL + `/api/purchases`);
+        if (purchasesResponse.ok) {
+          const purchases = await purchasesResponse.json();
+          console.log('Purchases API response:', purchases);
+          let monthlyPurchases: { labels: string[]; data: number[] } = { labels: [], data: [] };
+          if (
+            Array.isArray(purchases) &&
+            purchases.length > 0 &&
+            purchases.some(item => item.date && item.amount !== undefined)
+          ) {
+            monthlyPurchases = processMonthlyData(purchases, 'date', 'amount');
+          } else if (Array.isArray(purchases) && purchases.length === 0) {
+            // No error if empty, just show empty chart
+            monthlyPurchases = { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], data: new Array(12).fill(0) };
+          } else {
+            setError('Purchase data format is invalid.');
+          }
+          setPurchaseData({
+            labels: monthlyPurchases.labels,
+            datasets: [{
+              label: 'Purchases',
+              data: monthlyPurchases.data,
+              borderColor: '#ef4444',
+              backgroundColor: 'rgba(239, 68, 68, 0.3)',
+            }]
+          });
+        } else {
+          setError(prev => (prev ? prev + ' | ' : '') + 'Failed to fetch purchase data.');
+        }
+
+        // Fetch payment status data
+        const salesForPaymentStatus = await fetch(APIURL +'/api/sales').then(res => res.ok ? res.json() : []);
+        const paymentStatusCounts = {
+          'Paid': 0,
+          'Pending': 0,
+          'Overdue': 0,
+          'Partially Paid': 0
+        };
+
+        salesForPaymentStatus.forEach((sale: { paymentStatus: string }) => {
+          if (sale.paymentStatus in paymentStatusCounts) {
+            paymentStatusCounts[sale.paymentStatus as keyof typeof paymentStatusCounts]++;
+          }
+        });
+
+        setPaymentStatusData({
+          labels: Object.keys(paymentStatusCounts),
+          datasets: [{
+            label: 'Payment Status',
+            data: Object.values(paymentStatusCounts),
+            backgroundColor: [
+              '#36a2eb',
+              '#ffce56',
+              '#ff6384',
+              '#4bc0c0',
+            ],
+          }]
+        });
+
+        setModuleCounts(counts);
+      } catch (e: unknown) {
+        setError(`Failed to fetch data: ${e instanceof Error ? e.message : 'Unknown error'}`);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [authChecked]);
+
+  // Helper function to process monthly data
+  const processMonthlyData = (data: MonthlyDataItem[], dateField: string, amountField: string) => {
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const monthlyTotals = new Array(12).fill(0);
+    const currentYear = new Date().getFullYear();
+
+    data.forEach((item: MonthlyDataItem) => {
+      const dateValue = item[dateField];
+      let date: Date | null = null;
+
+      if (Array.isArray(dateValue) && dateValue.length >= 3) {
+        // JS months are 0-based, so subtract 1 from month
+        date = new Date(dateValue[0], dateValue[1] - 1, dateValue[2]);
+      } else if (typeof dateValue === 'string') {
+        date = new Date(dateValue);
+      }
+
+      if (date && date.getFullYear() === currentYear) {
+        const month = date.getMonth();
+        monthlyTotals[month] += Number(item[amountField]) || 0;
+      }
+    });
+
+    return {
+      labels: months,
+      data: monthlyTotals
+    };
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+      {/* Header Section */}
+      <div className="bg-white/80 backdrop-blur-sm border-b border-gray-200/50 sticky top-0 z-10">
+        <div className="max-w-7xl mx-auto px-6 py-8">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-800 bg-clip-text text-transparent">
+                Data Management Hub
+              </h1>
+              <p className="text-gray-600 mt-2 text-lg">Comprehensive business intelligence and document management</p>
+            </div>
+            <div className="hidden md:flex items-center space-x-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-4 py-2 rounded-full text-sm font-medium">
+              <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+              <span>Live Data</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 py-8 space-y-8">
+        {/* Analytics Dashboard */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Sales Trend Chart */}
+          <div className="bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-xl border border-white/20 hover:shadow-2xl transition-all duration-300">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-xl font-bold text-gray-900">Sales Performance</h3>
+              <div className="p-2 bg-gradient-to-r  rounded-lg">
+                <TrendingUp className="w-5 h-5 text-white" />
+              </div>
+            </div>
+            <div className="h-80">
+              <Line
+                data={salesData}
+                options={{
+                  responsive: true,
+                  maintainAspectRatio: false,
+                  plugins: {
+                    legend: { position: 'top' as const },
+                    title: { display: false },
+                  },
+                  scales: {
+                    y: {
+                      beginAtZero: true,
+                      grid: { color: 'rgba(0,0,0,0.05)' },
+                      ticks: { callback: (value) => `$${value.toLocaleString()}` },
+                    },
+                    x: { grid: { color: 'rgba(0,0,0,0.05)' } },
+                  },
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Purchase Trend Chart */}
+          <div className="bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-xl border border-white/20 hover:shadow-2xl transition-all duration-300">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-xl font-bold text-gray-900">Purchase Analytics</h3>
+              <div className="p-2 bg-gradient-to-r  rounded-lg">
+                <ShoppingCart className="w-5 h-5 text-white" />
+              </div>
+            </div>
+            <div className="h-80">
+              <Line
+                data={purchaseData}
+                options={{
+                  responsive: true,
+                  maintainAspectRatio: false,
+                  plugins: {
+                    legend: { position: 'top' as const },
+                    title: { display: false },
+                  },
+                  scales: {
+                    y: {
+                      beginAtZero: true,
+                      grid: { color: 'rgba(0,0,0,0.05)' },
+                      ticks: { callback: (value) => `$${value.toLocaleString()}` },
+                    },
+                    x: { grid: { color: 'rgba(0,0,0,0.05)' } },
+                  },
+                }}
+              />
+              {error && error.toLowerCase().includes('purchase') && (
+                <div className="text-red-600 text-center mt-4 font-medium">{error}</div>
+              )}
+            </div>
+          </div>
+
+          {/* Payment Status Distribution */}
+          <div className="bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-xl border border-white/20 hover:shadow-2xl transition-all duration-300">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-xl font-bold text-gray-900">Payment Status</h3>
+              <div className="p-2 bg-gradient-to-r  rounded-lg">
+                <Receipt className="w-5 h-5 text-white" />
+              </div>
+            </div>
+            <div className="h-80">
+              <Doughnut
+                data={paymentStatusData}
+                options={{
+                  responsive: true,
+                  maintainAspectRatio: false,
+                  plugins: {
+                    legend: { position: 'right' as const },
+                  },
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Monthly Comparison */}
+          <div className="bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-xl border border-white/20 hover:shadow-2xl transition-all duration-300">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-xl font-bold text-gray-900">Monthly Comparison</h3>
+              <div className="p-2 bg-gradient-to-r rounded-lg">
+                <LineChart className="w-5 h-5 text-white" />
+              </div>
+            </div>
+            <div className="h-80">
+              <Bar
+                data={{
+                  labels: salesData.labels,
+                  datasets: [
+                    {
+                      label: 'Sales',
+                      data: salesData.datasets[0].data,
+                      backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                      borderRadius: 8,
+                    },
+                    {
+                      label: 'Purchases',
+                      data: purchaseData.datasets[0].data,
+                      backgroundColor: 'rgba(239, 68, 68, 0.8)',
+                      borderRadius: 8,
+                    },
+                  ],
+                }}
+                options={{
+                  responsive: true,
+                  maintainAspectRatio: false,
+                  plugins: { legend: { position: 'top' as const } },
+                  scales: {
+                    y: {
+                      beginAtZero: true,
+                      grid: { color: 'rgba(0,0,0,0.05)' },
+                      ticks: { callback: (value) => `$${value.toLocaleString()}` },
+                    },
+                    x: { grid: { display: false } },
+                  },
+                }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Management Modules */}
+        {/* <div className="space-y-6">
+          <div className="text-center">
+            <h2 className="text-3xl font-bold text-gray-900 mb-2">Management Modules</h2>
+            <p className="text-gray-600">Access and manage your business operations</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {!authChecked ? (
+              <div className="col-span-full text-center py-12">
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+                <p className="text-gray-600 font-medium">Checking authentication...</p>
+              </div>
+            ) : loading ? (
+              <div className="col-span-full text-center py-12">
+                <div className="animate-pulse space-y-4">
+                  <div className="h-4 bg-gray-300 rounded w-1/4 mx-auto"></div>
+                  <div className="h-4 bg-gray-300 rounded w-1/2 mx-auto"></div>
+                </div>
+                <p className="text-gray-600 font-medium mt-4">Loading module data...</p>
+              </div>
+            ) : error ? (
+              <div className="col-span-full text-center py-12">
+                <div className="bg-red-50 border border-red-200 rounded-xl p-6 max-w-md mx-auto">
+                  <p className="text-red-600 font-medium">{error}</p>
+                </div>
+              </div>
+            ) : (
+              modules.map((module) => (
+                <Link
+                  key={module.id}
+                  href={module.path}
+                  className="group bg-white/70 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-white/20 hover:shadow-2xl hover:scale-105 transition-all duration-300"
+                >
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="flex-1">
+                      <h3 className="text-lg font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
+                        {module.name}
+                      </h3>
+                      <p className="text-3xl font-bold text-gray-800 mt-2">
+                        {moduleCounts[module.id] || 0}
+                      </p>
+                      <p className="text-sm text-gray-500 mt-1">Total Records</p>
+                    </div>
+                    <div className={`p-4 rounded-xl ${module.color} group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
+                      <module.icon className="w-6 h-6 text-white" />
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+                    <span className="text-sm font-medium text-blue-600 group-hover:text-blue-700">Manage Records</span>
+                    <ArrowRight className="w-4 h-4 text-blue-600 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </Link> */}
+              {/* ))
+            )}
+          </div>
+        </div> */}
+      </div>
+    </div>
+  );
+}
