@@ -167,36 +167,26 @@ export default function FinanceManagerDashboard() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
-      {/* Modern Header */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-            </div>
-            <div className="flex items-center space-x-3">
-              <button className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-                <EllipsisVerticalIcon className="w-5 h-5 text-slate-600 dark:text-slate-400" />
-              </button>
-           
-          </div>
-        </div>
 
       {/* Hero Stats Section */}
-      <div className="max-w-7xl mx-auto px-6 py-8">
-             <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Dashboard Overview</h2>
-          <p className="text-slate-600 dark:text-slate-400">Real-time financial metrics and expense tracking</p>
+      <div className="px-4 py-6">
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Dashboard Overview</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400">Real-time financial metrics</p>
         </div>
         
         {/* Stats Grid with Professional Design */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {stats.map((stat, index) => (
             <div 
               key={stat.name} 
-              className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-300 group hover:shadow-xl"
+              className="bg-white dark:bg-slate-800 rounded-lg p-4 border border-slate-200 dark:border-slate-700 shadow-lg"
             >
-              <div className="flex items-start justify-between mb-4">
-                <div className="p-3 bg-slate-100 dark:bg-slate-700 rounded-xl group-hover:scale-105 transition-transform duration-200">
-                  <stat.icon className="h-6 w-6 text-slate-600 dark:text-slate-300" />
+              <div className="flex items-center justify-between mb-3">
+                <div className="p-3 bg-slate-100 dark:bg-slate-700 rounded-lg">
+                  <stat.icon className="h-5 w-5 text-slate-600 dark:text-slate-300" />
                 </div>
-                <div className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold ${
+                <div className={`px-2 py-1 rounded-md text-xs font-semibold ${
                   stat.trend === 'up' 
                     ? 'text-emerald-700 bg-emerald-100 dark:text-emerald-400 dark:bg-emerald-900/30' 
                     : stat.trend === 'down'
@@ -209,24 +199,24 @@ export default function FinanceManagerDashboard() {
               
               <div>
                 <p className="text-sm font-medium text-slate-600 dark:text-slate-400 mb-1">{stat.name}</p>
-                <p className="text-2xl font-bold text-slate-900 dark:text-white">{stat.value}</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white">{stat.value}</p>
               </div>
             </div>
           ))}
         </div>
 
         {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {financeSections.map((section, index) => (
             <div 
               key={section.title} 
-              className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden hover:shadow-xl transition-all duration-300"
+              className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden shadow-lg"
             >
               {/* Section Header */}
-              <div className="p-6 border-b border-slate-200 dark:border-slate-700">
-                <div className="flex items-center justify-between mb-4">
+              <div className="p-5 border-b border-slate-200 dark:border-slate-700">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 space-y-3 sm:space-y-0">
                   <div className="flex items-center space-x-3">
-                    <div className={`p-3 rounded-xl bg-gradient-to-r ${section.color} shadow-sm`}>
+                    <div className={`p-3 rounded-lg bg-gradient-to-r ${section.color} shadow-sm`}>
                       <section.icon className="h-6 w-6 text-white" />
                     </div>
                     <div>
@@ -234,7 +224,7 @@ export default function FinanceManagerDashboard() {
                       <p className="text-sm text-slate-600 dark:text-slate-400">{section.subtitle}</p>
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="text-left sm:text-right">
                     <p className="text-sm font-medium text-slate-600 dark:text-slate-400">Total</p>
                     <p className="text-lg font-bold text-slate-900 dark:text-white">{section.totalAmount}</p>
                   </div>
@@ -243,34 +233,34 @@ export default function FinanceManagerDashboard() {
               </div>
               
               {/* Features List */}
-              <div className="p-6">
+              <div className="p-5">
                 <div className="space-y-3">
                   {section.features.map((feature, featureIndex) => (
                     <Link 
                       href={feature.link} 
                       key={feature.name} 
-                      className="group/item block p-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700/50 border border-transparent hover:border-slate-200 dark:hover:border-slate-600 transition-all duration-200"
+                      className="block p-4 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 border border-transparent hover:border-slate-200 dark:hover:border-slate-600 transition-all duration-200"
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-3 flex-1 min-w-0">
-                          <div className="flex-shrink-0 w-10 h-10 bg-slate-100 dark:bg-slate-700 rounded-lg flex items-center justify-center group-hover/item:scale-105 transition-transform duration-200">
+                          <div className="w-10 h-10 bg-slate-100 dark:bg-slate-700 rounded-lg flex items-center justify-center flex-shrink-0">
                             {typeof feature.icon === 'string' ? (
-                              <span className="text-lg">{feature.icon}</span>
+                              <span className="text-base">{feature.icon}</span>
                             ) : (
                               <feature.icon className="w-5 h-5 text-slate-600 dark:text-slate-400" />
                             )}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between">
-                              <p className="font-semibold text-slate-900 dark:text-white text-sm group-hover/item:text-indigo-600 dark:group-hover/item:text-indigo-400 transition-colors">
+                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                              <p className="font-semibold text-slate-900 dark:text-white text-sm">
                                 {feature.name}
                               </p>
                               <p className="text-sm font-medium text-slate-900 dark:text-white">{feature.amount}</p>
                             </div>
-                            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 truncate">{feature.desc}</p>
+                            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 truncate">{feature.desc}</p>
                           </div>
                         </div>
-                        <ChevronRightIcon className="w-4 h-4 text-slate-400 group-hover/item:text-indigo-600 dark:group-hover/item:text-indigo-400 group-hover/item:translate-x-0.5 transition-all duration-200 flex-shrink-0 ml-2" />
+                        <ChevronRightIcon className="w-5 h-5 text-slate-400 ml-2 flex-shrink-0" />
                       </div>
                     </Link>
                   ))}
@@ -281,10 +271,7 @@ export default function FinanceManagerDashboard() {
             </div>
           ))}
         </div>
-
-   
-          </div>
-
-   
+      </div>
+    </div>
   );
 }

@@ -316,50 +316,50 @@ export default function StorePage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-slate-900 dark:to-gray-900">
       {/* Header Section */}
-      <div className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <div className="text-center space-y-3 sm:space-y-4">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-800 dark:from-white dark:via-blue-200 dark:to-indigo-200 bg-clip-text text-transparent">
+      <div className="px-4 py-6">
+        <div className="text-center space-y-3">
+          <h1 className="text-2xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-800 dark:from-white dark:via-blue-200 dark:to-indigo-200 bg-clip-text text-transparent">
             Store Dashboard
           </h1>
-          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto px-4">
-            Comprehensive inventory management and tracking system
+          <p className="text-sm text-gray-600 dark:text-gray-300 max-w-lg mx-auto">
+            Inventory management system
           </p>
         </div>
         
         {/* Quick Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-6 sm:mt-8 max-w-4xl mx-auto">
-          <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl p-4 sm:p-6 border border-gray-200/50 dark:border-gray-700/50 shadow-lg">
-            <div className="flex items-center space-x-3">
-              <div className="p-2 sm:p-3 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-xl">
-                <CubeTransparentIcon className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+          <div className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl rounded-lg p-4 border border-gray-200/50 dark:border-gray-700/50 shadow-lg">
+            <div className="flex items-center space-x-3 sm:flex-col sm:space-x-0 sm:space-y-2 sm:text-center">
+              <div className="p-3 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-lg">
+                <CubeTransparentIcon className="h-5 w-5 text-white" />
               </div>
               <div>
-                <p className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{totalItems}</p>
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Total Items</p>
+                <p className="text-xl font-bold text-gray-900 dark:text-white">{totalItems}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Total Items</p>
               </div>
             </div>
           </div>
           
-          <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl p-4 sm:p-6 border border-gray-200/50 dark:border-gray-700/50 shadow-lg">
-            <div className="flex items-center space-x-3">
-              <div className="p-2 sm:p-3 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-xl">
-                <ArrowTrendingUpIcon className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
+          <div className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl rounded-lg p-4 border border-gray-200/50 dark:border-gray-700/50 shadow-lg">
+            <div className="flex items-center space-x-3 sm:flex-col sm:space-x-0 sm:space-y-2 sm:text-center">
+              <div className="p-3 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-lg">
+                <ArrowTrendingUpIcon className="h-5 w-5 text-white" />
               </div>
               <div>
-                <p className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{sections.length}</p>
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Categories</p>
+                <p className="text-xl font-bold text-gray-900 dark:text-white">{sections.length}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Categories</p>
               </div>
             </div>
           </div>
           
-          <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl p-4 sm:p-6 border border-gray-200/50 dark:border-gray-700/50 shadow-lg sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center space-x-3">
-              <div className="p-2 sm:p-3 bg-gradient-to-r from-purple-500 to-pink-600 rounded-xl">
-                <ClockIcon className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
+          <div className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl rounded-lg p-4 border border-gray-200/50 dark:border-gray-700/50 shadow-lg">
+            <div className="flex items-center space-x-3 sm:flex-col sm:space-x-0 sm:space-y-2 sm:text-center">
+              <div className="p-3 bg-gradient-to-r from-purple-500 to-pink-600 rounded-lg">
+                <ClockIcon className="h-5 w-5 text-white" />
               </div>
               <div>
-                <p className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">Live</p>
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Real-time</p>
+                <p className="text-xl font-bold text-gray-900 dark:text-white">Live</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Real-time</p>
               </div>
             </div>
           </div>
@@ -367,8 +367,8 @@ export default function StorePage() {
       </div>
 
       {/* Dashboard Content */}
-      <div className="px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12">
-        <div className="grid gap-6 sm:gap-8">
+      <div className="px-4 pb-8">
+        <div className="space-y-6">
           {sections.map((section, index) => {
             const colors = colorSchemes[section.color];
             const SectionIcon = section.icon;
@@ -376,61 +376,64 @@ export default function StorePage() {
             return (
               <div 
                 key={index}
-                className={`bg-gradient-to-br ${colors.bg} backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 border ${colors.border} shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1`}
+                className={`bg-gradient-to-br ${colors.bg} backdrop-blur-xl rounded-xl p-4 border ${colors.border} shadow-xl`}
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 {/* Section Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 sm:mb-8 space-y-4 sm:space-y-0">
-                  <div className="flex items-center space-x-3 sm:space-x-6">
-                    <div className={`p-3 sm:p-4 bg-gradient-to-r ${colors.gradient} rounded-xl sm:rounded-2xl shadow-lg`}>
-                      <SectionIcon className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
+                <div className="mb-6">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="flex items-center space-x-3">
+                      <div className={`p-3 bg-gradient-to-r ${colors.gradient} rounded-lg shadow-lg`}>
+                        <SectionIcon className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+                          {section.title}
+                        </h2>
+                        <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">
+                          {section.description}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white mb-1 sm:mb-2">
-                        {section.title}
-                      </h2>
-                      <p className="text-sm sm:text-base lg:text-lg text-gray-600 dark:text-gray-300">
-                        {section.description}
-                      </p>
+                    <div className={`px-4 py-2 bg-white/80 dark:bg-gray-800/80 rounded-lg border ${colors.border} shadow-lg text-center`}>
+                      <span className={`text-lg font-bold ${colors.text}`}>
+                        {section.count}
+                      </span>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">items</p>
                     </div>
-                  </div>
-                  <div className={`px-4 sm:px-6 py-2 sm:py-3 bg-white/80 dark:bg-gray-800/80 rounded-xl sm:rounded-2xl border ${colors.border} shadow-lg self-start sm:self-auto`}>
-                    <span className={`text-lg sm:text-xl font-bold ${colors.text}`}>
-                      {section.count} items
-                    </span>
                   </div>
                 </div>
 
                 {/* Items Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {section.items.map((item, itemIndex) => {
                     const ItemIcon = item.icon;
                     
                     return (
                       <Link key={itemIndex} href={item.href} className="group">
-                        <div className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-gray-200/50 dark:border-gray-700/50 shadow-lg hover:shadow-xl transition-all duration-300 group-hover:-translate-y-2 group-hover:scale-105">
-                          <div className="flex items-start justify-between mb-3 sm:mb-4">
-                            <div className={`p-2 sm:p-3 bg-gradient-to-r ${colors.gradient} rounded-lg sm:rounded-xl shadow-md group-hover:scale-110 transition-transform duration-300`}>
-                              <ItemIcon className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
+                        <div className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl rounded-lg p-5 border border-gray-200/50 dark:border-gray-700/50 shadow-lg hover:shadow-xl transition-all duration-300 group">
+                          <div className="flex items-start justify-between mb-4">
+                            <div className={`p-3 bg-gradient-to-r ${colors.gradient} rounded-lg shadow-md group-hover:scale-110 transition-transform duration-300`}>
+                              <ItemIcon className="h-5 w-5 text-white" />
                             </div>
                             <div className="text-right">
-                              <span className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                              <span className="text-2xl font-bold text-gray-900 dark:text-white">
                                 {item.count}
                               </span>
                               <p className="text-xs text-gray-500 dark:text-gray-400">items</p>
                             </div>
                           </div>
                           
-                          <h3 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                             {item.title}
                           </h3>
-                          <p className="text-gray-600 dark:text-gray-300 text-sm mb-3 sm:mb-4">
+                          <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 leading-relaxed">
                             {item.description}
                           </p>
                           
                           <div className="flex items-center justify-between">
                             <div className={`h-1 flex-1 bg-gradient-to-r ${colors.gradient} rounded-full opacity-20 group-hover:opacity-100 transition-opacity duration-300`}></div>
-                            <ChevronRightIcon className="h-4 w-4 sm:h-5 sm:w-5 text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-200 ml-2" />
+                            <ChevronRightIcon className="h-5 w-5 text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-200 ml-2" />
                           </div>
                         </div>
                       </Link>

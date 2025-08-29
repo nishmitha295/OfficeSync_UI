@@ -268,6 +268,8 @@ export default function ModernHRDashboard() {
     position: '',
     department: '',
     joiningDate: '',
+    //DOB
+    dateOfBirth: '',
     status: 'Active',
     profilePhotoUrl: ''
   });
@@ -353,17 +355,24 @@ export default function ModernHRDashboard() {
   }).length;
 
   const pendingReviews = 8; // Mock data
-  const birthdaysThisWeek = 47; // Mock data
+  
+  // Calculate birthdays this month
+  const currentMonth = new Date().getMonth() + 1;
+  const birthdaysThisMonth = employees.filter(emp => {
+    if (!emp.dateOfBirth) return false;
+    const birthMonth = new Date(emp.dateOfBirth).getMonth() + 1;
+    return birthMonth === currentMonth;
+  }).length;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/30">
       {/* Header */}
      
 
-      <div className="max-w-7xl mx-auto px-6 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-8">
         
         {/* Key Metrics */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8">
           <MetricCard
             title="Total Employees"
             value={loading ? "..." : totalEmployees.toLocaleString()}
@@ -403,51 +412,40 @@ export default function ModernHRDashboard() {
         </div>
 
         {/* Quick Stats Row */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          {/* added responsive */}
+          <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-100">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-2xl font-bold text-slate-900">{loading ? "..." : onLeaveToday}</div>
+                <div className="text-xl sm:text-2xl font-bold text-slate-900">{loading ? "..." : onLeaveToday}</div>
                 <div className="text-sm font-medium text-slate-600">On Leave Today</div>
               </div>
-              <div className="p-3 bg-orange-100 rounded-xl">
-                <Calendar className="w-6 h-6 text-orange-600" />
+              <div className="p-2 sm:p-3 bg-orange-100 rounded-xl">
+                <Calendar className="w-5 h-5 sm:w-6 sm:h-6 text-orange-600" />
               </div>
             </div>
           </div>
           
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-100">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-2xl font-bold text-slate-900">{birthdaysThisWeek}</div>
-                <div className="text-sm font-medium text-slate-600">Birthday This Week</div>
+                <div className="text-xl sm:text-2xl font-bold text-slate-900">{loading ? "..." : birthdaysThisMonth}</div>
+                <div className="text-sm font-medium text-slate-600">Birthday This Month</div>
               </div>
-              <div className="p-3 bg-pink-100 rounded-xl">
-                <Award className="w-6 h-6 text-pink-600" />
-              </div>
-            </div>
-          </div>
-          
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="text-2xl font-bold text-slate-900">{pendingReviews}</div>
-                <div className="text-sm font-medium text-slate-600">Pending Reviews</div>
-              </div>
-              <div className="p-3 bg-purple-100 rounded-xl">
-                <Target className="w-6 h-6 text-purple-600" />
+              <div className="p-2 sm:p-3 bg-pink-100 rounded-xl">
+                <Award className="w-5 h-5 sm:w-6 sm:h-6 text-pink-600" />
               </div>
             </div>
           </div>
         </div>
 
         {/* Analytics Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 mb-6 sm:mb-8">
           {/* Department Distribution */}
-          <div className="lg:col-span-1 bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <div className="flex items-center justify-between mb-6">
+          <div className="lg:col-span-1 bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-100">
+            <div className="flex items-center justify-between mb-4 sm:mb-6">
               <div>
-                <h3 className="text-lg font-bold text-slate-900">Department Distribution</h3>
+                <h3 className="text-base sm:text-lg font-bold text-slate-900">Department Distribution</h3>
                 <p className="text-sm text-slate-500">Employee allocation</p>
               </div>
               <PieChart className="w-5 h-5 text-slate-400" />
@@ -456,10 +454,10 @@ export default function ModernHRDashboard() {
           </div>
 
           {/* Attendance Trends */}
-          <div className="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <div className="flex items-center justify-between mb-6">
+          <div className="lg:col-span-2 bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-100">
+            <div className="flex items-center justify-between mb-4 sm:mb-6">
               <div>
-                <h3 className="text-lg font-bold text-slate-900">Attendance Trends</h3>
+                <h3 className="text-base sm:text-lg font-bold text-slate-900">Attendance Trends</h3>
                 <p className="text-sm text-slate-500">Weekly overview</p>
               </div>
               <div className="flex items-center space-x-4">
@@ -487,15 +485,18 @@ export default function ModernHRDashboard() {
         </div>
 
         {/* Bottom Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
           {/* Quick Actions */}
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-lg font-bold text-slate-900">Quick Actions</h3>
+          <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-100">
+            <div className="flex items-center justify-between mb-4 sm:mb-6">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900">Quick Actions</h3>
               <Settings className="w-5 h-5 text-slate-400" />
             </div>
             <div className="space-y-3">
-              <button className="w-full flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 rounded-xl transition-all duration-200 group">
+              <button 
+                onClick={() => window.location.href = '/hr/leaves'}
+                className="w-full flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 rounded-xl transition-all duration-200 group"
+              >
                 <div className="flex items-center space-x-3">
                   <div className="p-2 bg-blue-500 rounded-lg">
                     <Calendar className="w-4 h-4 text-white" />
@@ -508,20 +509,10 @@ export default function ModernHRDashboard() {
                 <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
               </button>
               
-              <button className="w-full flex items-center justify-between p-4 bg-gradient-to-r from-emerald-50 to-green-50 hover:from-emerald-100 hover:to-green-100 rounded-xl transition-all duration-200 group">
-                <div className="flex items-center space-x-3">
-                  <div className="p-2 bg-emerald-500 rounded-lg">
-                    <BarChart3 className="w-4 h-4 text-white" />
-                  </div>
-                  <div className="text-left">
-                    <div className="font-semibold text-slate-900">View Reports</div>
-                    <div className="text-xs text-slate-500">Analytics dashboard</div>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
-              </button>
-              
-              <button className="w-full flex items-center justify-between p-4 bg-gradient-to-r from-purple-50 to-pink-50 hover:from-purple-100 hover:to-pink-100 rounded-xl transition-all duration-200 group">
+              <button 
+                onClick={() => window.location.href = '/hr/performance'}
+                className="w-full flex items-center justify-between p-4 bg-gradient-to-r from-purple-50 to-pink-50 hover:from-purple-100 hover:to-pink-100 rounded-xl transition-all duration-200 group"
+              >
                 <div className="flex items-center space-x-3">
                   <div className="p-2 bg-purple-500 rounded-lg">
                     <Activity className="w-4 h-4 text-white" />
@@ -537,9 +528,9 @@ export default function ModernHRDashboard() {
           </div>
 
           {/* Recent Activity */}
-          <div className="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-lg font-bold text-slate-900">Recent Activity</h3>
+          <div className="lg:col-span-2 bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-100">
+            <div className="flex items-center justify-between mb-4 sm:mb-6">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900">Recent Activity</h3>
               <button className="text-blue-600 text-sm hover:text-blue-700 font-medium transition-colors">
                 View All
               </button>
@@ -672,6 +663,16 @@ export default function ModernHRDashboard() {
                           placeholder="Enter the Phone no"
                         />
                       </div>
+                    </div>
+                    
+                    <div>
+                      <label className="block text-sm font-medium text-slate-700 mb-2">Date of Birth</label>
+                      <input
+                        type="date"
+                        className="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        value={formData.dateOfBirth || ''}
+                        onChange={(e) => setFormData({...formData, dateOfBirth: e.target.value})}
+                      />
                     </div>
                   </div>
                 </div>
@@ -851,7 +852,7 @@ export default function ModernHRDashboard() {
                         setFormData({
                           employeeId: '', employeeName: '', email: '', password: '',
                           phoneNumber: '', bloodGroup: '', currentAddress: '', permanentAddress: '',
-                          position: '', department: '', joiningDate: '', status: 'Active', profilePhotoUrl: ''
+                          position: '', department: '', joiningDate: '', dateOfBirth: '', status: 'Active', profilePhotoUrl: ''
                         });
                         setPhoneNumberOnly('');
                         setFormError('');

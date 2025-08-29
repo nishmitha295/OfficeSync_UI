@@ -345,15 +345,15 @@ export default function DataManagerDashboard() {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
       {/* Header Section */}
       <div className="bg-white/80 backdrop-blur-sm border-b border-gray-200/50 sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-6 py-8">
-          <div className="flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-8">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
             <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-800 bg-clip-text text-transparent">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-800 bg-clip-text text-transparent">
                 Data Management Hub
               </h1>
-              <p className="text-gray-600 mt-2 text-lg">Comprehensive business intelligence and document management</p>
+              <p className="text-gray-600 mt-2 text-base sm:text-lg">Comprehensive business intelligence and document management</p>
             </div>
-            <div className="hidden md:flex items-center space-x-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-4 py-2 rounded-full text-sm font-medium">
+            <div className="flex items-center space-x-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-3 sm:px-4 py-2 rounded-full text-sm font-medium w-fit">
               <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
               <span>Live Data</span>
             </div>
@@ -361,18 +361,18 @@ export default function DataManagerDashboard() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-8 space-y-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-8 space-y-6 sm:space-y-8">
         {/* Analytics Dashboard */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
           {/* Sales Trend Chart */}
-          <div className="bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-xl border border-white/20 hover:shadow-2xl transition-all duration-300">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-gray-900">Sales Performance</h3>
-              <div className="p-2 bg-gradient-to-r  rounded-lg">
-                <TrendingUp className="w-5 h-5 text-white" />
+          <div className="bg-white/70 backdrop-blur-sm p-4 sm:p-6 lg:p-8 rounded-2xl shadow-xl border border-white/20 hover:shadow-2xl transition-all duration-300">
+            <div className="flex items-center justify-between mb-4 sm:mb-6">
+              <h3 className="text-lg sm:text-xl font-bold text-gray-900">Sales Performance</h3>
+              <div className="p-2 bg-gradient-to-r from-emerald-500 to-green-600 rounded-lg">
+                <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
               </div>
             </div>
-            <div className="h-80">
+            <div className="h-64 sm:h-80">
               <Line
                 data={salesData}
                 options={{
@@ -396,14 +396,14 @@ export default function DataManagerDashboard() {
           </div>
 
           {/* Purchase Trend Chart */}
-          <div className="bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-xl border border-white/20 hover:shadow-2xl transition-all duration-300">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-gray-900">Purchase Analytics</h3>
-              <div className="p-2 bg-gradient-to-r  rounded-lg">
-                <ShoppingCart className="w-5 h-5 text-white" />
+          <div className="bg-white/70 backdrop-blur-sm p-4 sm:p-6 lg:p-8 rounded-2xl shadow-xl border border-white/20 hover:shadow-2xl transition-all duration-300">
+            <div className="flex items-center justify-between mb-4 sm:mb-6">
+              <h3 className="text-lg sm:text-xl font-bold text-gray-900">Purchase Analytics</h3>
+              <div className="p-2 bg-gradient-to-r from-orange-500 to-red-500 rounded-lg">
+                <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
               </div>
             </div>
-            <div className="h-80">
+            <div className="h-64 sm:h-80">
               <Line
                 data={purchaseData}
                 options={{
@@ -430,14 +430,14 @@ export default function DataManagerDashboard() {
           </div>
 
           {/* Payment Status Distribution */}
-          <div className="bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-xl border border-white/20 hover:shadow-2xl transition-all duration-300">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-gray-900">Payment Status</h3>
-              <div className="p-2 bg-gradient-to-r  rounded-lg">
-                <Receipt className="w-5 h-5 text-white" />
+          <div className="bg-white/70 backdrop-blur-sm p-4 sm:p-6 lg:p-8 rounded-2xl shadow-xl border border-white/20 hover:shadow-2xl transition-all duration-300">
+            <div className="flex items-center justify-between mb-4 sm:mb-6">
+              <h3 className="text-lg sm:text-xl font-bold text-gray-900">Payment Status</h3>
+              <div className="p-2 bg-gradient-to-r from-red-500 to-pink-600 rounded-lg">
+                <Receipt className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
               </div>
             </div>
-            <div className="h-80">
+            <div className="h-64 sm:h-80">
               <Doughnut
                 data={paymentStatusData}
                 options={{
@@ -452,14 +452,14 @@ export default function DataManagerDashboard() {
           </div>
 
           {/* Monthly Comparison */}
-          <div className="bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-xl border border-white/20 hover:shadow-2xl transition-all duration-300">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-gray-900">Monthly Comparison</h3>
-              <div className="p-2 bg-gradient-to-r rounded-lg">
-                <LineChart className="w-5 h-5 text-white" />
+          <div className="bg-white/70 backdrop-blur-sm p-4 sm:p-6 lg:p-8 rounded-2xl shadow-xl border border-white/20 hover:shadow-2xl transition-all duration-300">
+            <div className="flex items-center justify-between mb-4 sm:mb-6">
+              <h3 className="text-lg sm:text-xl font-bold text-gray-900">Monthly Comparison</h3>
+              <div className="p-2 bg-gradient-to-r from-teal-500 to-cyan-600 rounded-lg">
+                <LineChart className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
               </div>
             </div>
-            <div className="h-80">
+            <div className="h-64 sm:h-80">
               <Bar
                 data={{
                   labels: salesData.labels,

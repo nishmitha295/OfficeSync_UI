@@ -71,8 +71,10 @@ interface ApiResponse<T> {
   error?: string;
 }
 
+import { APIURL } from '@/constants/api';
+
 // API Configuration
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080/api';
+const API_BASE_URL = APIURL;
 const AUTH_TOKEN_KEY = 'auth_token';
 
 // Enhanced API Service with employee search and selection
@@ -158,6 +160,7 @@ class ApiService {
     const response = await fetch(`${this.baseURL}/employees/byEmployeeId/${employeeId}`, {
       method: 'GET',
       headers: this.getHeaders(),
+      mode: 'cors'
     });
     
     return this.handleResponse<Employee>(response);
@@ -411,7 +414,12 @@ export default function EmployeeProfilePage() {
         setError(response.error || 'Failed to load employees');
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load employees');
+      const errorMsg = err instanceof Error ? err.message : 'Failed to load employees';
+      if (errorMsg.includes('fetch') || errorMsg.includes('Failed to fetch')) {
+        setError('Cannot connect to server. Please ensure the backend is running at http://localhost:8080');
+      } else {
+        setError(errorMsg);
+      }
       console.error('Error loading employees:', err);
     } finally {
       setEmployeesLoading(false);
@@ -422,6 +430,18 @@ export default function EmployeeProfilePage() {
     try {
       setLoading(true);
       setError(null);
+      
+      // Check if backend is reachable first
+      try {
+        const healthCheck = await fetch(`${API_BASE_URL}/health`, { 
+          method: 'GET', 
+          mode: 'no-cors',
+          signal: AbortSignal.timeout(5000)
+        });
+      } catch {
+        setError('Backend server is not running. Please start the server at http://localhost:8080');
+        return;
+      }
       
       // Load employee profile
       const profileResponse = await apiService.getEmployeeProfile(employeeId);
@@ -453,7 +473,12 @@ export default function EmployeeProfilePage() {
       }
 
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An unexpected error occurred');
+      const errorMsg = err instanceof Error ? err.message : 'An unexpected error occurred';
+      if (errorMsg.includes('fetch') || errorMsg.includes('Failed to fetch')) {
+        setError('Cannot connect to server. Please ensure the backend is running at http://localhost:8080');
+      } else {
+        setError(errorMsg);
+      }
       console.error('Error loading employee data:', err);
     } finally {
       setLoading(false);

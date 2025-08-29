@@ -34,6 +34,8 @@ interface Employee {
   position: string;
   department: string;
   joiningDate: string; // YYYY-MM-DD
+  //added DOB
+  dateOfBirth?: string; // YYYY-MM-DD
   status: 'Active' | 'Joining' | 'Exit';
  
 }
@@ -324,6 +326,7 @@ export default function JoiningPage() {
         position: '',
         department: '',
         joiningDate: '',
+        dateOfBirth: '',
         status: 'Active',
         profilePhotoUrl: '',
       });
@@ -729,6 +732,10 @@ export default function JoiningPage() {
                         <p className="text-sm text-gray-600">Blood Group</p>
                         <p className="font-medium">{selectedEmployee?.bloodGroup}</p>
                       </div>
+                      <div>
+                        <p className="text-sm text-gray-600">Date of Birth</p>
+                        <p className="font-medium">{selectedEmployee?.dateOfBirth || 'Not provided'}</p>
+                      </div>
                     </div>
  
                     <div>
@@ -919,6 +926,15 @@ export default function JoiningPage() {
                             <option key={opt} value={opt}>{opt ? opt : 'Select blood group'}</option>
                           ))}
                         </select>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">Date of Birth</label>
+                        <input
+                          type="date"
+                          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          value={formData.dateOfBirth || ''}
+                          onChange={(e) => setFormData({...formData, dateOfBirth: e.target.value})}
+                        />
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">Profile Photo</label>
